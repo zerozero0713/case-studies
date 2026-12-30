@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InnerFrame — VR design by Rowling Lin</title>
+<meta name="description" content="Explore four Van Gogh paintings in VR. Watch the one-minute tour and see how Rowling Lin designed navigation, movable captions and the first playable Bedroom for Meta Quest 3.">
+<meta name="theme-color" content="#19223b">
+<link rel="icon" href="media/planet.png">
+<link rel="preload" as="image" href="media/vincent.jpg">
+<meta property="og:title" content="InnerFrame — VR design by Rowling Lin">
+<meta property="og:description" content="Step into four Van Gogh paintings in a multiplayer VR museum. Watch the one-minute tour and see how the interactions work.">
+<meta property="og:image" content="https://zerozero0713.github.io/case-studies/innerframe/media/vincent.jpg">
+<link rel="stylesheet" href="case.css?v=9">
+</head>
+<body data-page="innerframe">
+<a class="skip" href="#i-overview">Skip to content</a>
+<svg class="defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13 10 15 11 24 12C15 13 13 14 12 24C11 14 9 13 0 12C9 11 11 10 12 0" fill="currentColor"/></symbol>
+<symbol id="swoosh" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M4 13Q71 2 173 6T316 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+<linearGradient id="if-day" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#559fbb"/><stop offset="1" stop-color="#24637b"/></linearGradient>
+<clipPath id="if-arch"><path d="M10 177V102A100 97 0 0 1 210 102V177Z"/></clipPath>
+<g id="studio-branch">
+ <path d="M10 177V102A100 97 0 0 1 210 102V177Z" fill="url(#if-day)" stroke="#ffe1a4" stroke-width="2"/>
+ <g clip-path="url(#if-arch)">
+  <g opacity=".45" stroke="#d8eff4" fill="none" stroke-linecap="round"><path d="M11 111l37-11m-18-1 23-6m-5 59 13-4m103-72 26-5m-52-39-25 5m51 103 40-10m-31 14 15-4m-47 26 10-3"/><path stroke-width="2" d="M51 50l27-9m33 111 45-11M9 127l15-5m105-54 31-10m26 62 24-8m-34-31 36-6"/></g>
+  <path d="M-3 177C40 165 56 129 80 123L126 110 151 101 139 111 87 130 63 146 11 193Z" fill="#1e2c40" stroke="#172037" stroke-width="2"/>
+  <path d="M31 165Q49 139 78 127L114 117M82 125L94 112 81 88 76 72M129 112l-6 20 15 13M132 109l15-35 26-21M188 172l13-25 17-13" fill="none" stroke="#19263b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 176L58 139 84 126 107 119M87 124l9-12-9-16M141 84l7-11 25-20" fill="none" stroke="#e5c679" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M146 77Q117 73 120 53Q136 53 146 77M47 145Q26 133 34 116Q47 120 47 145M123 129Q90 134 99 153Q116 148 123 129M166 61Q176 44 196 50Q182 63 166 61" fill="#a6c9a5" stroke="#20364c" stroke-width="1.8"/>
+  <g fill="#fad2ca" stroke="#23334b" stroke-width="2"><path d="M172 55q-2-27 12-17 6 9-12 17M139 145q23-2 15 10-10 6-15-10M198 154q-17-10-9-15 12-4 9 15"/></g>
+ </g>
+ <path d="M5 179H215M12 184H209" stroke="#ffdf9c" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="bud" fill="#ffc0b7" stroke="#22354b" stroke-width="2.5"><path d="M4 12C-18 2-14-16-6-15Q11-14 4 12Z"/><path d="M4 13Q-5-3 12-8Q21 4 4 13Z" fill="#ffe3d8"/></g>
+<path id="petal" d="M-1 3Q-26-20-12-30Q-5-35 0-30Q14-36 16-23Q16-12-1 3Z" fill="#fff3e6" stroke="#1a364c" stroke-width="1.65"/>
+<g id="bloom"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+ <g stroke="#e78b83" stroke-linecap="round" stroke-width="2.5"><path d="M0 0l-4-15M0 0l17-7M0 0l10 13M0 0l-8 13M0 0l-13-5"/></g>
+ <circle r="7" fill="#ffca62" stroke="#753e28" stroke-width="2"/><circle r="2.5" fill="#96542b"/></g>
+<g id="brush" stroke-linejoin="round" stroke="#172034" stroke-width="2"><path fill="#ed954d" d="M29 5Q120 7 126 12Q125 17 29 19Z"/><path fill="#ffda88" d="M25 4L50 6V18L25 20Z"/><path fill="#fff8e9" d="M2 3C3 19 16 25 27 19L28 6C19 2 11 11 2 3Z"/><path fill="#ffafa6" stroke="none" d="M4 6q1 10 13 13l-3-11z"/></g>
+</defs></svg>
+<main><article data-view="innerframe" class="case inner current-view">
+<div class="crumb"><div class="wrap"><a class="if-brand" href="#i-overview"><img src="media/planet.png" width="38" height="38" alt="">Rowling Lin</a><nav aria-label="Jump to chapter"><a href="#i-overview">Overview</a><a href="#i-paintings">Paintings</a><a href="#i-voice">Multiplayer</a><a href="#i-guide">Wayfinding</a><a href="#i-testing">Testing</a><a href="#i-captions">Captions</a><a href="#i-transition">Prototype</a></nav><button class="chapter-toggle" aria-controls="chapters" aria-haspopup="dialog">Chapters <svg aria-hidden="true" class="arrow down" viewBox="0 0 24 24"><use href="#arr"/></svg></button></div></div>
+<section class="cover navy" id="i-overview">
+ <div class="wrap covergrid">
+  <div class="case-head">
+   <p class="over">Multiplayer VR <span class="slash">/</span> Meta Quest 3</p>
+   <h1>InnerFrame</h1>
+   <p class="tagline">Step into a Van Gogh painting.</p>
+  </div>
+  <div class="art iscape"><img class="cafe" src="media/vincent.jpg" alt="Vincent looks back at the visitor from a hillside in The Starry Night" fetchpriority="high"><div class="painting"></div></div>
+  <div class="case-summary">
+   <p>Visit four paintings with a friend. Ask an AI version of Vincent about his work as you help him paint.</p>
+   <p>On a team of five, I designed and built the gallery guide, movable captions and the first playable <em>Bedroom</em> prototype.</p>
+   <p class="award"><svg class="star" aria-hidden="true" viewBox="0 0 24 24"><use href="#spark"/></svg><span>1st place in VR Design <span class="if-awardline">Vanderbilt CS Immersion Showcase · 2026</span></span></p>
+   <div class="actions"><button class="button" data-demo="tour" aria-label="Watch the tour, one minute with sound" aria-haspopup="dialog"><svg class="triangle" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg> Watch the tour <span class="if-time">1:00</span></button><a class="more if-mine" href="#i-guide">My design work <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a></div>
+  </div>
+ </div>
+</section>
+<section id="i-paintings" class="chapter wrap" aria-labelledby="visit-title">
+ <div class="if-intro">
+  <div>
+   <p class="over">The team’s VR experience</p>
+   <h2 id="visit-title">Inside the paintings</h2>
+  </div>
+  <p>In VR, point at a painting and choose <b>Enter</b>. Try the mirror and the paintbrush below, follow Vincent to the café, or watch a visitor paint the night sky.</p>
+ </div>
+ <div class="if-gallery">
+  <figure class="if-scene" aria-labelledby="mirror-title">
+   <div class="if-sequence">
+    <div class="if-views">
+     <img src="media/mirror-step-1.jpg" width="1440" height="810" loading="lazy" alt="Vincent stands beside a blank canvas. The mirror hangs by the window." data-action="Hold up the mirror">
+     <img src="media/mirror-step-2.jpg" width="1440" height="810" loading="lazy" alt="A sketch of Vincent’s face takes shape on the canvas beside the mirror." data-action="Hold the mirror steady" aria-hidden="true">
+     <img src="media/mirror-step-3.jpg" width="1440" height="810" loading="lazy" alt="Vincent stands beside his finished self-portrait and thanks the visitor." data-action="Start over" aria-hidden="true">
+    </div>
+    <button class="if-step" type="button" aria-label="Hold up the mirror · The Bedroom · 1 of 3">
+     <span class="if-action"><span class="if-position">1 / 3</span><span class="if-label">Hold up the mirror</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="if-forward" d="M2.5 10H17M11 4l6 6-6 6"/><path class="if-restart" d="M3 3v5h5M3 8a7 7 0 1 1 .4 5.5"/></svg></span>
+    </button>
+    <button class="if-expand" type="button" data-image="mirror-step-1" data-scene-title="The Bedroom" data-alt="Vincent stands beside a blank canvas. The mirror hangs by the window." aria-haspopup="dialog" aria-label="Enlarge The Bedroom · 1 of 3"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+   </div>
+   <figcaption>
+    <h3 id="mirror-title">The Bedroom</h3>
+    <div class="if-notes" aria-live="polite" aria-atomic="true">
+     <p>Vincent has a blank canvas and no model. Take the mirror off the wall so he can paint himself.</p>
+     <p aria-hidden="true">The first lines of his face appear. Keep the mirror steady as Vincent adds color.</p>
+     <p aria-hidden="true">Vincent thanks you. His self-portrait stays on the easel as you put the mirror back.</p>
+    </div>
+   </figcaption>
+  </figure>
+  <figure class="if-film" aria-labelledby="terrace-title">
+   <div class="if-movie if-wide">
+    <video src="media/cafe-invitation.mp4" muted playsinline loop preload="none" width="1280" height="720" poster="media/cafe-invitation.jpg" aria-label="Vincent invites you for coffee. You follow him to a table on the terrace."></video>
+    <button type="button" class="if-motion" aria-label="Play Café Terrace at Night"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M6 3L21 12 6 21Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+    <button type="button" class="if-zoom" aria-label="Enlarge Café Terrace at Night" data-demo="cafe-invitation" aria-haspopup="dialog"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+   </div>
+   <figcaption>
+    <h3 id="terrace-title">Café Terrace at Night</h3>
+    <p>Match the view through the frame to Vincent’s painting. He leads you to a table for coffee.</p>
+   </figcaption>
+  </figure>
+  <figure id="i-starry" class="if-film" aria-labelledby="night-title">
+   <div class="if-movie if-wide">
+    <video src="media/starry-brush.mp4" muted playsinline loop preload="none" width="1280" height="720" poster="media/starry-brush.jpg" aria-label="Stars glow gold as the controller points at them. A blue and white brushstroke follows the dotted path across the sky."></video>
+    <button type="button" class="if-motion" aria-label="Play The Starry Night"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M6 3L21 12 6 21Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+    <button type="button" class="if-zoom" aria-label="Enlarge The Starry Night" data-demo="starry-brush" aria-haspopup="dialog"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+   </div>
+   <figcaption>
+    <h3 id="night-title">The Starry Night</h3>
+    <p>Aim at a star and squeeze the trigger to light it up. Then hold the trigger and trace the dots to paint a swirl of wind across the sky.</p>
+   </figcaption>
+  </figure>
+  <figure class="if-scene" aria-labelledby="blossom-title">
+   <div class="if-sequence">
+    <div class="if-views">
+     <img src="media/blossom-step-1.jpg" width="1440" height="810" loading="lazy" alt="Theo’s letter lies open in front of the window, announcing the birth of his son." data-action="Brush the buds">
+     <img src="media/blossom-step-2.jpg" width="1440" height="810" loading="lazy" alt="Pink and white flowers fill the arched window as petals drift into the room." data-action="Turn around" aria-hidden="true">
+     <img src="media/blossom-step-3.jpg" width="1440" height="810" loading="lazy" alt="The finished blue Almond Blossom stands on a wooden easel beside a green door." data-action="Start over" aria-hidden="true">
+    </div>
+    <button class="if-step" type="button" aria-label="Brush the buds · Almond Blossom · 1 of 3">
+     <span class="if-action"><span class="if-position">1 / 3</span><span class="if-label">Brush the buds</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="if-forward" d="M2.5 10H17M11 4l6 6-6 6"/><path class="if-restart" d="M3 3v5h5M3 8a7 7 0 1 1 .4 5.5"/></svg></span>
+    </button>
+    <button class="if-expand" type="button" data-image="blossom-step-1" data-scene-title="Almond Blossom" data-alt="Theo’s letter lies open in front of the window, announcing the birth of his son." aria-haspopup="dialog" aria-label="Enlarge Almond Blossom · 1 of 3"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+   </div>
+   <figcaption>
+    <h3 id="blossom-title">Almond Blossom</h3>
+    <div class="if-notes" aria-live="polite" aria-atomic="true">
+     <p>Enter <em>Window in the Studio</em>. Theo’s letter tells Vincent that his newborn nephew shares his name.</p>
+     <p aria-hidden="true">Touch the buds with a paintbrush to open them. As petals drift past the window, look behind you.</p>
+     <p aria-hidden="true">On the easel is Vincent’s gift for his nephew. Back in the gallery, the painting fills the frame you first saw empty.</p>
+    </div>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+<aside id="i-voice" class="if-shared" aria-labelledby="together-title">
+ <div class="wrap">
+  <div>
+   <p class="over">Voice &amp; multiplayer</p>
+   <h2 id="together-title">One brush, two visitors</h2>
+   <p>In <em>Almond Blossom</em>, you each get a copy of Theo’s letter to read at your own pace. You share one paintbrush. Every flower you paint opens for both of you.</p>
+  </div>
+  <div class="if-shared-demo">
+   <figure class="if-film" aria-labelledby="together-title">
+    <div class="if-movie if-wide">
+     <video src="media/almond-multiplayer.mp4" autoplay muted playsinline loop loading="lazy" preload="none" width="1280" height="720" poster="media/almond-multiplayer.jpg" aria-label="Two players take turns painting the almond tree. Player A returns the brush to the windowsill, then Player B picks it up. The same blossoms open in both views."></video>
+     <button type="button" class="if-motion" aria-label="Play One brush, two visitors"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M6 3L21 12 6 21Z"/><path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+     <button type="button" class="if-zoom" aria-label="Enlarge One brush, two visitors" data-demo="almond-multiplayer" aria-haspopup="dialog"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+    </div>
+   </figure>
+   <details class="if-handoff">
+    <summary>Try the brush handoff</summary>
+    <div class="if-duet" role="group" aria-label="Interactive diagram of the shared brush in Almond Blossom" data-step="0">
+     <div class="if-windows" aria-hidden="true">
+      <div class="if-guest">
+       <span>Visitor 1</span>
+       <svg class="if-window" aria-hidden="true" viewBox="0 0 220 190">
+        <use href="#studio-branch"/>
+        <g transform="translate(76 72)"><use href="#bud" class="if-closed if-a"/><use href="#bloom" class="if-petals if-a"/></g>
+        <g transform="translate(151 104)"><use href="#bud" class="if-closed if-b"/><use href="#bloom" class="if-petals if-b"/></g>
+       </svg>
+       <b>Holding brush</b>
+      </div>
+      <div class="if-guest">
+       <span>Visitor 2</span>
+       <svg class="if-window" aria-hidden="true" viewBox="0 0 220 190">
+        <use href="#studio-branch"/>
+        <g transform="translate(76 72)"><use href="#bud" class="if-closed if-a"/><use href="#bloom" class="if-petals if-a"/></g>
+        <g transform="translate(151 104)"><use href="#bud" class="if-closed if-b"/><use href="#bloom" class="if-petals if-b"/></g>
+       </svg>
+       <b>Watching</b>
+      </div>
+      <svg class="if-brush" aria-hidden="true" viewBox="0 0 128 24"><use href="#brush"/></svg>
+     </div>
+     <div class="if-result" role="status" aria-atomic="true">Visitor 1 has the brush. Watch both windows.</div>
+     <button type="button" class="if-paint"><span>Paint the first bud</span><svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+    </div>
+   </details>
+  </div>
+  <div class="if-talk">
+  <dl class="if-keys" aria-label="Voice controls on Quest 3">
+   <div><dt><kbd>X</kbd><span>Talk to a friend</span></dt>
+   <dd>Hold X on the left controller to speak. As you walk apart, your friend’s voice grows quieter.</dd></div>
+   <div><dt><kbd>B</kbd><span>Ask Vincent</span></dt>
+   <dd>Hold B on the right controller to pause voice chat and ask Vincent a question. Release it to hear his reply.</dd></div>
+  </dl>
+   <a class="if-test-link" href="https://github.com/Vanderbilt-VR-2026/InnerFrame/pull/241" target="_blank" rel="noopener">Two-player test notes <svg aria-hidden="true" class="arrow ne" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+  </div>
+ </div>
+</aside>
+<section id="i-guide" class="chapter wrap if-pair">
+ <div class="if-text">
+  <p class="over">01 <span class="slash">/</span> Wayfinding</p>
+  <h2>Where do I go first?</h2>
+  <p class="lead">The gallery opened onto several paintings with no clear starting point. I wanted to offer a route without pulling people away from the art.</p>
+  <p>I put a gold brushstroke on the floor. It leads to Vincent’s portrait, waits while you read and redraws the path if you wander off.</p>
+  <p>Choose <b>Explore Freely</b> to hide it. You can switch back at any time without restarting the visit.</p>
+  <a class="more if-evidence" href="https://github.com/Vanderbilt-VR-2026/InnerFrame/pull/248" target="_blank" rel="noopener">How I built the trail</a>
+ </div>
+ <div class="if-example">
+ <div id="mode-compare">
+  <div class="compare" style="--cut:34%">
+<img src="media/gold.jpg" alt="Gallery with the glowing trail on the floor"><img src="media/free.jpg" class="free" alt="Same gallery without the trail">
+<div class="divider"><svg aria-hidden="true" class="arrow west" viewBox="0 0 24 24"><use href="#arr"/></svg> <svg aria-hidden="true" class="arrow east" viewBox="0 0 24 24"><use href="#arr"/></svg></div>
+<input type="range" min="0" max="100" value="34" aria-label="Compare free exploration on the left with guided mode on the right">
+</div>
+
+  <div class="if-switch" role="group" aria-label="View gallery modes">
+   <button data-cut="100">Explore Freely</button><button class="if-middle" data-cut="34">Compare</button><button data-cut="0">Follow Vincent</button>
+  </div>
+  <p class="caption">Drag the divider to compare the two modes.</p>
+  <button type="button" class="if-clip-link" data-demo="nav" aria-label="Watch the trail appear in the headset, five seconds" aria-haspopup="dialog"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8L3 15Z"/></svg>Watch the trail appear <span>0:05</span></button>
+ </div>
+ </div>
+</section>
+<section id="i-testing" class="chapter wrap if-pair if-reverse">
+ <div class="if-text">
+  <p class="over">02 <span class="slash">/</span> Quest 3 testing</p>
+  <h2>The first button was out of reach</h2>
+  <p class="lead">I couldn’t select a visit mode on the headset, even though all 34 Unity checks had passed. The test extended the pointer to every target. The controller’s pointer stopped at 2 meters.</p>
+  <p>I moved the sign closer and retested from the visitor’s starting position with the 2-meter limit. The revised sign passed <b>20 of 20 simulated checks</b> in Unity.</p>
+  <p>For the final design, I replaced the fixed sign with a menu visitors can bring back in front of them.</p>
+  <div class="if-proof"><button type="button" class="more if-evidence" data-image="modes" data-alt="A floating menu offers Follow Vincent or Explore Freely in the gallery." aria-haspopup="dialog">See the final menu</button><a class="more if-evidence" href="https://github.com/Vanderbilt-VR-2026/InnerFrame/blob/main/docs/gallery-welcome/README.md" target="_blank" rel="noopener">Test notes</a></div>
+ </div>
+ <div class="if-example">
+  <div class="reach-chart" role="img" aria-label="The controller reaches 2 meters. The original button was about 2.4 meters away, 40 centimeters out of reach. The revised button was 1.64 meters away, 36 centimeters within reach.">
+   <div class="reach-plot" aria-hidden="true">
+    <div class="reach-limit"><span>2 m reach limit</span></div>
+    <div class="reach-row" style="--distance:96%">
+     <div><span>Original</span><strong>~2.4 m</strong></div>
+     <div class="reach-ray"><i></i></div>
+     <p>40 cm out of reach</p>
+    </div>
+    <div class="reach-row is-near" style="--distance:65.6%">
+     <div><span>Revised</span><strong>1.64 m</strong></div>
+     <div class="reach-ray"><i></i></div>
+     <p>36 cm within reach</p>
+    </div>
+   </div>
+  </div>
+  <p class="caption">Distance to the visit mode button from the visitor’s starting position in the gallery.</p>
+ </div>
+</section>
+<section id="i-captions" class="chapter wrap">
+ <div class="if-pair">
+  <div class="if-text">
+   <p class="over">03 <span class="slash">/</span> Spatial dialogue</p>
+   <h2>What if a caption blocks the painting?</h2>
+   <p class="lead">Vincent’s replies appear above him. I made the text movable so visitors can read a line up close, then put it to one side while they look at the painting.</p>
+   <p>On Quest, grip a caption to move or turn it. Closing it leaves Vincent’s voice playing. <b>Show last dialogue</b> brings his words back without replaying the audio.</p>
+   <p class="if-fix">A hidden prompt left an empty gold bar beneath the next caption in three scenes. I fixed the panel sizing and reran the Unity Editor tests. The suite went from <b>9 failures</b> to <b>60 of 60 passing</b>.</p>
+   <a class="more if-evidence" href="https://github.com/Vanderbilt-VR-2026/InnerFrame/pull/267" target="_blank" rel="noopener">See the regression tests</a>
+  </div>
+  <div class="if-example">
+   <div class="if-stage" role="group" aria-label="Web recreation of the movable dialogue panel">
+    <img src="media/portrait.jpg" loading="lazy" alt="Vincent’s framed self-portrait on an ochre gallery wall" draggable="false">
+    <div class="if-bubble">
+     <button type="button" class="if-grip" aria-label="Move Vincent’s sample caption. Use arrow keys or drag." aria-describedby="if-demo-help">
+      <span class="if-voice"><svg width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><g fill="currentColor"><circle cx="4" cy="3" r="1.25"/><circle cx="4" cy="7.5" r="1.25"/><circle cx="4" cy="12" r="1.25"/><circle cx="9" cy="3" r="1.25"/><circle cx="9" cy="7.5" r="1.25"/><circle cx="9" cy="12" r="1.25"/></g></svg>Vincent</span>
+      <span>Let me show you my paintings.</span>
+     </button>
+     <button class="if-dismiss" aria-label="Dismiss dialogue">×</button>
+    </div>
+    <button class="if-recall"><span aria-hidden="true">↺</span> Show last dialogue</button>
+    <span class="if-sr" role="status"></span>
+   </div>
+   <p class="caption" id="if-demo-help"><b>Try it here.</b> Drag the caption off the portrait or use the arrow keys. Close it with ×, then bring it back.</p>
+  </div>
+ </div>
+ <details class="if-note">
+  <summary>What could Vincent have known in 1889?</summary>
+  <div><p>In an early prototype, I set Vincent’s point of view on September 6, 1889. Could he talk about his bedroom without treating our invented mirror scene as a real event?</p>
+  <p>I tested 30 history questions and ran 9 follow-up checks. The date cutoff depended on the prompt, so it couldn’t guarantee historical accuracy. The team later used Convai for the live museum dialogue.</p>
+  <a class="more if-evidence" href="https://github.com/Vanderbilt-VR-2026/InnerFrame/pull/117" target="_blank" rel="noopener">Read the prototype notes</a></div>
+ </details>
+</section>
+<section class="chapter navy" id="i-transition"><div class="wrap">
+ <div class="if-pair if-reverse" id="i-more">
+  <div class="if-text" id="bedroom-intro">
+   <p class="over">04 <span class="slash">/</span> Unity prototype</p>
+   <h2>Read the label or step inside?</h2>
+   <p class="lead">I gave visitors two choices at the frame. They could read about the painting or walk into the room it depicts.</p>
+   <p>I built the first walkable <em>Bedroom</em> with two hinged doors and eight objects visitors could pick up. A teammate added the painted furniture.</p>
+   <p>In the final scene, visitors hold up the mirror while Vincent <a class="if-context" href="#i-paintings">paints his self-portrait</a>.</p>
+  </div>
+  <div id="i-panels" class="if-example">
+   <div class="labeldemo">
+    <img src="media/wall.jpg" loading="lazy" width="1380" height="1080" alt="The Bedroom in its gallery frame. Green floorboards lead past two chairs and a yellow bed toward the window.">
+    <div class="if-entry">
+     <button type="button" class="labelbtn" aria-expanded="false" aria-controls="artinfo">More <span aria-hidden="true">+</span></button>
+     <button type="button" class="if-enter" aria-controls="if-walk">Enter <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+    </div>
+    <div id="if-walk" hidden>
+     <video muted playsinline preload="none" poster="media/wall.jpg" src="media/enter.mp4" aria-label="Unity preview of a framed painting dissolving into a room you can walk through"></video>
+     <div class="if-return"><button type="button" class="if-back">← Gallery</button><button type="button" class="if-replay">Pause</button></div>
+    </div>
+   </div>
+   <p class="caption"><b>Web prototype.</b> <span class="if-hint">Choose More to read the label or Enter to play the six-second Unity preview.</span></p>
+   <span class="if-sr if-step-status" role="status"></span>
+  </div>
+  <!-- Gallery text and inset portrait from the Unity Bedroom Interactive prefab. -->
+  <aside id="artinfo" hidden aria-labelledby="bedroom-label-title">
+   <button type="button" class="closeinfo" aria-label="Close artwork details" title="Close artwork details">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+   </button>
+   <div class="art-heading">
+    <div class="artist-inset">
+     <img src="media/artist-1887.jpg" width="843" height="1074" loading="lazy" alt="Vincent van Gogh in a dark jacket, with a red beard" title="Digital image courtesy of the Art Institute of Chicago">
+     <span title="Artist self-portrait · 1887"><span class="if-sr">Artist </span>Self-portrait<br>1887</span>
+    </div>
+    <div class="art-data">
+     <h3 id="bedroom-label-title">The Bedroom</h3>
+     <p class="art-byline">Vincent van Gogh <span class="art-year"><i>· </i>1889</span></p>
+     <p class="art-medium">Oil on canvas<br>Art Institute of Chicago</p>
+    </div>
+   </div>
+   <div class="art-copy">
+    <p>Painted in 1889, <em>The Bedroom</em> depicts Vincent van Gogh’s room in the Yellow House in Arles, southern France. Its unusual perspective, simplified forms, and expressive colors transform an ordinary interior into a deeply personal space.</p>
+    <p>Van Gogh wanted the painting to communicate a sense of rest and tranquility. Yet the tilted furniture, strong outlines, and contrasting colors create a distinctive visual tension.</p>
+    <p>Rather than reproducing the room exactly as it appeared, he used color and composition to express how the space felt to him.</p>
+    <p class="art-invitation"><strong>Look closer</strong> Notice how the angled floorboards, bright walls, and carefully arranged furniture shape your experience of the room.</p>
+   </div>
+  </aside>
+ </div>
+ <div class="if-end">
+  <div><p class="over">What I’d test next</p>
+   <h3>Can visitors find their way back?</h3>
+   <p>I’d ask first-time visitors to take a detour and rejoin the tour. I’d count how many reach the next painting without help and note where they hesitate.</p></div>
+  <div><p class="over">Project credits</p><p>Rowling Lin, Charlyne Dong, Cici Luo, Sonya Vu and Serena Deng</p><p>Virtual Reality Design · Vanderbilt University<br>Fall 2026 · Unity and Meta Quest 3</p><p>VR Design showcase award sponsored by FortyAU</p><a class="more" href="https://github.com/Vanderbilt-VR-2026/InnerFrame" target="_blank" rel="noopener">View on GitHub</a></div>
+ </div>
+</div></section>
+<a class="next peach" href="../moodlings/"><div class="wrap"><span class="over">Next project &nbsp; / &nbsp; iOS emotion journal</span><strong>Moodlings</strong></div></a>
+</article></main>
+<dialog id="chapters" class="nav-dialog" aria-labelledby="chap-title"><div class="heading"><h3 id="chap-title">Chapters</h3><button class="close">Close &nbsp; ×</button></div><nav></nav></dialog>
+<dialog id="lightbox" aria-labelledby="media-title"><div class="viewer-top"><h3 id="media-title"></h3><button class="close">Close &nbsp; ×</button></div>
+<div class="viewer"></div></dialog>
+
+<script src="case.js?v=9"></script>
+</body>
+</html>

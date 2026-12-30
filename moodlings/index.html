@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moodlings · Product case study by Rowling Lin</title>
+<meta name="description" content="How I designed and built a bilingual iOS journal for naming mixed emotions, exploring patterns and choosing what to share in counseling.">
+<meta property="og:title" content="Moodlings · A bilingual iOS journal by Rowling Lin">
+<meta property="og:description" content="From five mood islands to a map of 150 emotions. Explore the check-in, reports and privacy controls.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fff9f0">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="case.css?v=sharing5">
+<script src="case.js?v=sharing5" defer></script>
+</head><body data-page="moodlings">
+<canvas id="plane-trail" aria-hidden="true"></canvas>
+<svg class="defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13 10 15 11 24 12C15 13 13 14 12 24C11 14 9 13 0 12C9 11 11 10 12 0" fill="currentColor"/></symbol>
+<symbol id="swoosh" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M4 13Q71 2 173 6T316 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="header"><div class="wrap topnav">
+<a class="logo" href="#m-overview"><img src="media/planet.png" alt="" width="55" height="40">Rowling Lin</a>
+<nav aria-label="Case study"><a href="#m-overview">Overview</a><a href="#m-build">Origin</a><a href="#m-check">Check-in</a><a href="#m-mixed">Mixed emotions</a><a href="#m-patterns">Reports</a><a href="#m-sharing">Sharing</a></nav>
+<button type="button" class="menu-toggle" aria-haspopup="dialog" aria-controls="mobile-menu">Chapters <i></i></button>
+</div></header>
+<main id="main" tabindex="-1">
+<article data-view="moodlings" class="case mood current-view">
+<section class="cover" id="m-overview"><div class="wrap covergrid">
+<div class="case-head"><p class="over">Independent iOS prototype <span class="slash">/</span> Case study</p>
+<h1>Moodlings</h1><p class="tagline">What changed between sessions?</p></div>
+<div class="art mscape"><div class="orb"></div><span class="piece map"><img class="phone" src="media/pair.webp" alt="The updated map with Excited and Anxious selected"></span><span class="piece start"><img class="phone" src="media/islands.webp" alt="Five illustrated islands for choosing a starting mood"></span><span class="piece icon"><img src="media/icon.png" alt=""></span><svg class="star" aria-hidden="true" viewBox="0 0 24 24"><use href="#spark"/></svg> <svg class="star" aria-hidden="true" viewBox="0 0 24 24"><use href="#spark"/></svg></div>
+<div class="case-summary">
+<p>I built a bilingual iOS journal to help people name mixed emotions, look back at what changed and choose what to share with a counselor.</p>
+<dl class="scope"><div><dt>My role</dt><dd>Product design, prototyping and iOS development</dd></div><div><dt>Prototype</dt><dd>Figma, SwiftUI, Core Data and Firebase</dd></div></dl>
+<div class="actions"><a href="#m-mixed" class="button">Explore the emotion map </a><a class="more" href="#m-build">Why I built it </a></div></div>
+</div></section>
+<section class="chapter wrap split" id="m-build">
+<div><p class="over">From counseling to design</p>
+<h2>The question after the number</h2>
+<p class="lead">In weekly counseling sessions, I’d ask people to rate their week from 1 to 10. Sometimes the conversation opened up when we looked at the previous score and asked, “What changed?”</p>
+<p>It could be hard to put a feeling into words on the spot. I wanted people to have time to find those words between sessions and a way to revisit the moments behind a score.</p>
+<div class="reflection"><h3>How much should a check-in ask?</h3><p>I made it possible to save a feeling without writing a journal entry. A person who wants to remember more can add context while the moment is still fresh.</p></div></div>
+<div><button class="wide-img" data-image="m18" aria-label="Enlarge the Moodlings development view"><img src="media/m18.jpg" width="1550" height="888" alt="Moodlings running in the iPhone simulator alongside its SwiftUI code"></button>
+<p class="caption">I developed the concept and designed the screens in Figma. I used AI coding tools to help implement the SwiftUI prototype and refine interaction details. I ran it in the iOS Simulator and installed it on my iPhone.</p>
+<a class="more" href="#m-check">Explore the check-in </a></div></section>
+<section id="m-check" class="chapter wrap">
+<p class="over">Interaction design <span class="slash">/</span> Check-in</p><h2>Where do you start with 150 choices?</h2>
+<p class="lead">I grouped 150 emotion words in English and Chinese around five illustrated islands. A person can start with a broad mood, then look for words that feel closer to their experience.</p>
+<div class="check-grid">
+<button class="step" data-image="m1"><span class="step-img"><img class="phone" src="media/m1.jpg" alt=""><span class="play">View </span></span><b>Pick an island</b><span>Start with the mood that feels closest.</span></button>
+<div class="demo-card map-card"><button class="step" data-demo="map" aria-haspopup="dialog"><span class="step-img"><video class="phone" id="map-preview" poster="media/emotion-map-4q-v2.jpg" data-movie="media/emotion-map-4q-v2.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="play"><svg class="triangle" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg> Watch</span></span><b>Find a word</b><span>Slide across the map to choose two feelings.</span></button><button type="button" class="demo-toggle" aria-controls="map-preview" aria-label="Play map preview" title="Play map preview">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path class="demo-play" d="M6.5 4 20 12 6.5 20Z" fill="currentColor"/><path class="demo-pause" d="M8 5v14M16 5v14" stroke-width="4" stroke="currentColor"/><path class="demo-again" fill="none" d="M4.2 10a8 8 0 1 1 .6 6M4 4v6h6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/></svg>
+</button></div>
+<button class="step" data-image="m7"><span class="step-img"><img class="phone" src="media/m7.jpg" alt=""><span class="play">View </span></span><b>Add context</b><span>Include tags, a note, a photo or audio if you like.</span></button>
+<div class="demo-card flip-card"><button class="step" data-demo="flip" aria-haspopup="dialog"><span class="step-img"><video class="phone" id="flip-preview" poster="media/m17.jpg" data-movie="media/collection-excited-v4.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="play"><svg class="triangle" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1L15 8L3 15Z" fill="currentColor"/></svg> Watch</span></span><b>Revisit a word</b><span>Open a card from the collection and flip it over.</span></button><button type="button" class="demo-toggle" aria-controls="flip-preview" aria-label="Play card flip preview" title="Play card flip preview">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path class="demo-play" d="M6.5 4 20 12 6.5 20Z" fill="currentColor"/><path class="demo-pause" d="M8 5v14M16 5v14" stroke-width="4" stroke="currentColor"/><path class="demo-again" fill="none" d="M4.2 10a8 8 0 1 1 .6 6M4 4v6h6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/></svg>
+</button></div>
+</div>
+<p class="caption">The 15-second map demo shows how to keep both “Excited” and “Anxious” in one check-in.</p></section>
+<section id="m-mixed" class="chapter wrap">
+<p class="over">Design iteration</p>
+<h2>What if two feelings fit?</h2>
+<p class="lead">Imagine opening an acceptance letter. You’re excited about the offer and anxious about moving. My first check-in made you choose one feeling.</p>
+<div class="map-walk">
+<div class="walk-copy">
+<p>After a professor and classmates tried the prototype, they suggested rethinking how I arranged the words. I kept the five islands as starting points and put all 150 words on one map.</p>
+<p class="walk-label" id="walk-label">Explore the updated check-in</p>
+<div class="walk-tabs" role="group" aria-labelledby="walk-label"><button type="button" aria-pressed="true" aria-controls="view-guide">Find a starting point</button><button type="button" aria-pressed="false" aria-controls="view-first">Select Excited</button><button type="button" aria-pressed="false" aria-controls="view-pair">Add Anxious</button><button type="button" aria-pressed="false" aria-controls="view-whole">See both on the map</button></div></div><div class="walk-gallery" aria-live="polite"><div class="walk-pair" id="view-guide"><button class="shot" type="button" data-image="guide" aria-label="Enlarge screenshot of Find a starting point"><img class="phone" loading="lazy" src="media/guide.webp" width="900" height="1957" alt="A guide to the four quadrants of the emotion map"></button><p>The map runs from unpleasant to pleasant across the screen and from low to high energy as you move up. An island sets the starting view.</p></div><div class="walk-pair" id="view-first" hidden><button class="shot" type="button" data-image="first" aria-label="Enlarge screenshot of Select Excited"><img class="phone" loading="lazy" src="media/first.webp" width="900" height="1957" alt="Excited selected in the upper right quadrant"></button><p>Excited sits in the high-energy, pleasant corner. You can continue with one word or move to another area without losing the first choice.</p></div><div class="walk-pair" id="view-pair" hidden><button class="shot" type="button" data-image="pair" aria-label="Enlarge screenshot of Add Anxious"><img class="phone" loading="lazy" src="media/pair.webp" width="900" height="1957" alt="Anxious selected with Excited still visible in the selection bar"></button><p>Anxious is also high energy. Moving left changes the pleasantness of the feeling. Both words stay visible at the bottom, and the original mood stays the same.</p></div><div class="walk-pair" id="view-whole" hidden><button class="shot" type="button" data-image="whole" aria-label="Enlarge screenshot of See both on the map"><img class="phone" loading="lazy" src="media/whole.webp" width="900" height="1957" alt="The full four-quadrant map with both words selected"></button><p>Zooming out shows both choices in context. I checked the export with a sample entry. It appeared once in the calendar, and each feeling counted once in the frequency report.</p></div></div></div>
+<div class="measure"><h3>What I’d test next</h3><p>I’d compare the two versions with the same set of words and ask people how well their choices describe the moment. I’d also ask whether the starting island made it harder to consider another feeling.</p></div>
+</section><section id="m-patterns" class="chapter wrap">
+<p class="over">Report design</p><h2>What can a mood chart tell you?</h2>
+<p class="lead">I spent the most time refining reports and PDF export. I wanted people to see what changed and how many check-ins each pattern was based on.</p>
+<div class="report-lab">
+<div class="report-choices" role="group" aria-label="Explore report examples">
+<button type="button" aria-controls="report-daily" aria-pressed="true">Daily trend</button>
+<button type="button" aria-controls="report-week" aria-pressed="false">Weekly mix</button>
+<button type="button" aria-controls="report-monthly" aria-pressed="false">Self-rating</button>
+<button type="button" aria-controls="report-recap" aria-pressed="false">Summary</button>
+</div>
+<div class="report-stage" aria-live="polite" aria-atomic="true">
+<div class="report-example" id="report-daily">
+<button class="demo" data-image="daily" aria-label="Enlarge daily mood trend"><img class="phone" src="media/daily.jpg" alt="July mood trend with the highest recorded point on July 24"></button>
+<div><p class="over">01 <span class="slash">/</span> Daily trend</p><h3>Which day would I go back to?</h3>
+<p>July 24 stands out at 10. Highlighting the date gives someone a starting point for a conversation about what happened that day and what they’d like to remember.</p>
+<p class="report-detail"><b>How to read it</b>Each point averages the mood scores from that day’s check-ins. The line connects recorded days, so a gap between dots can hide days without entries.</p></div></div>
+<div class="report-example" id="report-week" hidden>
+<button class="demo" data-image="week" aria-label="Enlarge the weekly mood breakdown"><img class="phone" src="media/week.jpg" alt="Friday has one entry, Saturday has six. Tuesday through Thursday have none."></button>
+<div><p class="over">02 <span class="slash">/</span> Weekly mix</p><h3>Which day had more pink check-ins?</h3>
+<p>Friday’s pink bar represents one check-in out of one. Saturday’s pink segment covers only a third of the bar, but it represents two check-ins out of six.</p>
+<p class="report-detail"><b>Why the counts matter</b>I kept the entry count under each bar so people can check how much they logged. Tuesday through Thursday are blank because there were no entries.</p></div></div>
+<div class="report-example" id="report-monthly" hidden>
+<button class="demo" data-image="monthly" aria-label="Enlarge the monthly self-rating"><img class="phone" src="media/monthly.jpg" alt="A personal rating of five out of ten for July, with an optional reflection"></button>
+<div><p class="over">03 <span class="slash">/</span> Monthly self-rating</p><h3>How did the month feel as a whole?</h3>
+<p>Someone might open the app mostly on difficult days and still remember a good month. Averaging those entries would miss that difference.</p>
+<p class="report-detail"><b>Who chooses this number?</b>The person gives July a 5 out of 10 here. I kept that rating separate from the daily averages and left space to explain what shaped it.</p></div></div>
+<div class="report-example" id="report-recap" hidden>
+<button class="demo" data-image="recap" aria-label="Enlarge the monthly summary"><img class="phone" src="media/recap.jpg" alt="Four emotions tied for first place with two selections each. The heading names only Anxious."></button>
+<div><p class="over">04 <span class="slash">/</span> Monthly summary</p><h3>What did the headline leave out?</h3>
+<p>The summary singles out “Anxious.” Across nine entries, Anxious, Dragging, Fearful and Happy each appeared twice. Giving one word the headline could steer the conversation.</p>
+<p class="report-detail"><b>What I’d change next</b>I’d show all four words with their counts and ask which one the person wants to talk about first.</p></div></div>
+</div>
+</div>
+<p class="caption">These screens use separate sets of sample data from the earlier prototype. Select a phone to enlarge it.</p>
+<div class="after"><p>Which parts would you bring to a session?</p><a class="more" href="#m-sharing">See sharing controls </a></div></section>
+<section id="m-sharing" class="chapter wrap">
+<p class="over">Privacy &amp; PDF export</p>
+<h2>Share the week. Keep the story private.</h2>
+<p class="lead">Imagine bringing a week of mood scores to counseling. You want to talk about a difficult day, but you’d rather keep a friend’s name out of the conversation.</p>
+<div class="share-review">
+  <div class="share-explain">
+    <h3>What did “0 entries” leave out?</h3>
+    <p>In my first design, the counter showed how many diary entries you’d picked. It said nothing about the people and places listed on separate pages. I traced the switches to the PDF generator and found that a friend’s name could still appear next to an emotion.</p>
+    <h3>Start with the smallest useful report</h3>
+    <p>I changed the default to a dated trend chart. A second option adds the average and frequent emotions. A custom report lets you choose individual sections, including diary entries.</p>
+    <p>Switching back to trends clears earlier selections. The privacy summary lists what’s included and excluded, and the PDF opens for review before you can share it.</p>
+    <button type="button" class="zh-link" data-image="sharing-zh" aria-label="Enlarge the updated export in Traditional Chinese">View the Traditional Chinese screen</button>
+  </div>
+  <figure class="share-pair">
+    <div class="share-shots">
+      <button type="button" data-image="settings" aria-label="Enlarge the original export settings"><span>Before</span><img class="phone" src="media/settings.jpg" loading="lazy" alt="Original export with seven sections on, including people and places, even though the entry counter reads zero."></button>
+      <button type="button" data-image="sharing-en" aria-label="Enlarge the revised export settings"><span>After</span><img class="phone" src="media/sharing-en.jpg" loading="lazy" alt="New export with Mood trends only selected, an exact date range and a summary of included and excluded information."></button>
+    </div>
+    <figcaption>Two versions of the iOS prototype with sample dates. Select a screen to enlarge it.</figcaption>
+  </figure>
+</div>
+<div class="scenario-lab">
+  <div class="scenario-intro">
+    <p class="over">AI-assisted walkthrough</p>
+    <h3>What could go wrong before sharing?</h3>
+    <p>I used AI to walk through eight fictional scenarios, four per design. Each one had the same goal of sharing only the last seven days of mood scores. No volunteers took part. The scenarios helped me decide what to test in code.</p>
+  </div>
+  <div class="scene-tabs" role="group" aria-label="Explore the eight simulated scenarios in pairs">
+    <button type="button" aria-controls="scenario-first" aria-pressed="true">A quick export</button>
+    <button type="button" aria-controls="scenario-friend" aria-pressed="false">A friend’s name</button>
+    <button type="button" aria-controls="scenario-switch" aria-pressed="false">A change of mind</button>
+    <button type="button" aria-controls="scenario-dates" aria-pressed="false">Which week?</button>
+  </div>
+  <div class="scene-examples" aria-live="polite" aria-atomic="true">
+    <div id="scenario-first">
+      <p><b>Before</b>Someone in a hurry sees zero diary entries and skips the other switches. The PDF can still list the people and places associated with those days.</p>
+      <p><b>After</b>Someone accepts the default. The cover and trend chart show dates and scores. The privacy summary explicitly excludes people and places.</p>
+    </div>
+    <div id="scenario-friend" hidden>
+      <p><b>Before</b>Someone turns off the diary and expects a friend’s name to disappear. The preview is where they catch it on the people page and go back.</p>
+      <p><b>After</b>Someone adds the people section by mistake. The summary now lists it, and a confirmation appears before the PDF is generated. They can cancel and remove it.</p>
+    </div>
+    <div id="scenario-switch" hidden>
+      <p><b>Before</b>A careful reader wants just the chart. They check each row and turn off six other sections to get the right report.</p>
+      <p><b>After</b>Someone has already picked a diary entry and a photo, then decides against sharing them. Choosing “Mood trends only” clears those selections in one step.</p>
+    </div>
+    <div id="scenario-dates" hidden>
+      <p><b>Before</b>Someone interprets “the past week” as the previous Monday through Sunday. They enter those dates manually and leave out the latest check-in.</p>
+      <p><b>After</b>Someone can still choose the previous calendar week by hand. I added a rolling seven-day option and repeated the dates and day count in the preview so the difference is visible.</p>
+    </div>
+  </div>
+</div>
+<div class="share-evidence">
+  <div><h3>What I checked in code</h3>
+    <p>With the trend chart on, the six other original switches have 64 possible combinations. I tested each one in Swift. Switching to trends only cleared every extra section. In a separate test, I put a fictional name, place, note and reflection in a custom PDF. All four appeared there. None appeared in the text of the trend or insights PDFs.</p>
+  </div>
+  <div><h3>What still needs a human answer</h3>
+    <p>Can someone predict exactly what their counselor will see? I’d ask them to describe the report before opening it, then compare their prediction with each page. I’d record any unexpected personal detail separately from a date mistake.</p>
+  </div>
+</div>
+</section>
+</article></main>
+<footer class="wrap case-foot"><span>Moodlings · Rowling Lin</span><a class="more" href="../innerframe/">Next project · InnerFrame</a><a class="more" href="#m-overview">Back to top</a></footer>
+<dialog id="mobile-menu" aria-label="Case study chapters" class="nav-dialog navy"><div class="topnav"><span>Chapters</span><button class="close">Close &nbsp; ×</button></div><nav aria-label="Mobile chapters"><a href="#m-overview">Overview</a><a href="#m-build">Origin</a><a href="#m-check">Check-in</a><a href="#m-mixed">Mixed emotions</a><a href="#m-patterns">Reports</a><a href="#m-sharing">Sharing</a></nav></dialog>
+<dialog id="lightbox" aria-labelledby="media-title"><div class="viewer-top"><h3 id="media-title"></h3><button class="close">Close &nbsp; ×</button></div>
+<div class="viewer"></div></dialog>
+</body></html>
